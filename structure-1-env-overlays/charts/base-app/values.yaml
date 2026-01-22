@@ -1,0 +1,26 @@
+# Default values for base-app
+replicaCount: 1
+
+image:
+  repository: myregistry.io/my-app
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+env: {}
+
+ingress:
+  enabled: false
+  className: ""
+  hosts: []

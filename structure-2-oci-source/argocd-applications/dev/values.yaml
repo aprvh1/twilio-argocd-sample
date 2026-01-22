@@ -1,0 +1,16 @@
+# Dev environment values
+# Environment-specific configuration for dev deployment
+
+replicaCount: 1
+
+resources:
+  limits:
+    cpu: 250m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+env:
+  ENVIRONMENT: "development"
+  LOG_LEVEL: "debug"

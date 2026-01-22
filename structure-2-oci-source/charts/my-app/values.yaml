@@ -1,0 +1,29 @@
+# Flat values structure - same values used across all environments
+# Environment-specific configuration is managed at the ArgoCD Application level
+
+replicaCount: 1
+
+image:
+  repository: myregistry.io/my-app
+  # Tag is baked into the chart version - chart version = image version
+  tag: "1.2.3"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+env: {}
+
+ingress:
+  enabled: false
+  className: ""
+  hosts: []

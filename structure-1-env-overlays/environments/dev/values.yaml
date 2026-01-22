@@ -1,0 +1,22 @@
+# Dev environment values
+# Harness GitOps will update the image.tag value during deployments
+
+base-app:
+  replicaCount: 1
+
+  image:
+    repository: myregistry.io/my-app
+    tag: "dev-abc1234"  # <-- Harness updates this value
+    pullPolicy: Always
+
+  resources:
+    limits:
+      cpu: 250m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+
+  env:
+    ENVIRONMENT: "development"
+    LOG_LEVEL: "debug"

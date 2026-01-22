@@ -1,0 +1,22 @@
+# Staging environment values
+# Harness GitOps will update the image.tag value during deployments
+
+base-app:
+  replicaCount: 2
+
+  image:
+    repository: myregistry.io/my-app
+    tag: "staging-def5678"  # <-- Harness updates this value
+    pullPolicy: IfNotPresent
+
+  resources:
+    limits:
+      cpu: 500m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+  env:
+    ENVIRONMENT: "staging"
+    LOG_LEVEL: "info"

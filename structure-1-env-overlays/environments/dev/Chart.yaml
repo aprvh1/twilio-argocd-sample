@@ -1,0 +1,13 @@
+apiVersion: v2
+name: my-app-dev
+description: Dev environment deployment of my-app
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+
+dependencies:
+  - name: base-app
+    version: "1.0.0"
+    repository: "file://../../charts/base-app"
+    # For remote repository, use:
+    # repository: "https://my-helm-repo.example.com"

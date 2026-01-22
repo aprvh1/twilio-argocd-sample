@@ -1,0 +1,13 @@
+apiVersion: v2
+name: my-app
+description: Application Helm chart bundled with container image as OCI artifact
+type: application
+version: 1.2.3
+appVersion: "1.2.3"
+
+# This chart is published as an OCI artifact that bundles:
+# - The Helm chart templates
+# - A specific container image version
+#
+# When a new image is built, a new chart version is published to OCI registry
+# Example: oci://myregistry.io/helm-charts/my-app:1.2.3

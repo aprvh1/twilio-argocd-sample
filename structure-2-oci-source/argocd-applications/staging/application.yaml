@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: my-app-staging
+  namespace: argocd
+  labels:
+    environment: staging
+    app: my-app
+  annotations:
+    harness.io/service-ref: my-app
+    harness.io/environment-ref: staging
+spec:
+  project: default
+
+  sources:
+    # Source 1: OCI Helm chart - bundles chart + image version together
+    - repoURL: oci://myregistry.io/helm-charts/my-app
+      targetRevision: "1.2.0"  # <-- Harness updates this to deploy new versions
+      chart: my-app
+      helm:
+        valueFiles:
+          - $values/argocd-applications/staging/values.yaml
+
+    # Source 2: Git repo containing environment values files
+    - repoURL: https://github.com/myorg/gitops-repo.git
+      targetRevision: main
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: my-app-staging
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

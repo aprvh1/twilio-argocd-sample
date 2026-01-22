@@ -1,0 +1,31 @@
+# Production environment values
+# Harness GitOps will update the image.tag value during deployments
+
+base-app:
+  replicaCount: 3
+
+  image:
+    repository: myregistry.io/my-app
+    tag: "v1.2.3"  # <-- Harness updates this value
+    pullPolicy: IfNotPresent
+
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+
+  env:
+    ENVIRONMENT: "production"
+    LOG_LEVEL: "warn"
+
+  ingress:
+    enabled: true
+    className: "nginx"
+    hosts:
+      - host: myapp.example.com
+        paths:
+          - path: /
+            pathType: Prefix

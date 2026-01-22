@@ -1,0 +1,25 @@
+# Production environment values
+# Environment-specific configuration for production deployment
+
+replicaCount: 3
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+env:
+  ENVIRONMENT: "production"
+  LOG_LEVEL: "warn"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  hosts:
+    - host: myapp.example.com
+      paths:
+        - path: /
+          pathType: Prefix

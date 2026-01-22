@@ -1,0 +1,16 @@
+# Staging environment values
+# Environment-specific configuration for staging deployment
+
+replicaCount: 2
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+env:
+  ENVIRONMENT: "staging"
+  LOG_LEVEL: "info"
